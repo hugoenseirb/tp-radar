@@ -30,3 +30,13 @@ colorbar;
 xlabel('Récurrences');
 ylabel('Cases distance');
 title('Signal reçu (cible + bruit) en dB');
+
+%% Question 2 : module au carré + seuillage
+P = module_carre(signal);                  % puissance de chaque case (K x N)
+[cd_det, rec_det] = seuillage(P, seuil);   % coordonnées des détections
+
+figure;
+imagesc(10*log10(P)); colorbar; hold on;
+plot(rec_det, cd_det, 'r.', 'MarkerSize', 12);   % détections en rouge
+xlabel('Récurrences'); ylabel('Cases distance');
+title('Puissance du signal (dB) + détections');
