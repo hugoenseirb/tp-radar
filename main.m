@@ -43,6 +43,16 @@ title('Puissance du signal (dB) + détections');
 
 
 %% Q3
+%% Q3
+nb_bonnes = sum(cd_det == cd_cible);
+P_bonnes = nb_bonnes / N;
+
+% mauvaises détections = détections sur toutes les autres lignes
+nb_mauvaises = sum(cd_det ~= cd_cible);
+P_mauvaises = nb_mauvaises / ((K-1)*N);
+
+disp(['Probabilité de bonnes détections : ' num2str(P_bonnes)])
+disp(['Probabilité de mauvaises détections : ' num2str(P_mauvaises)])
 
 
 %% Question 4 : bruit fort -> contraste (TFAC)
